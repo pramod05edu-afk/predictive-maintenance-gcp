@@ -104,8 +104,19 @@ data/        Source dataset and its licence
 - **Rules, not machine learning:** risk levels come from fixed thresholds. The dataset defines its heat, power and overstrain failures with the same thresholds, so the flags describe abnormal conditions. They do not prove that failures can be predicted in advance.
 - **Small data:** the fact table has about 11,000 rows. The saving from partitioning shows in bytes scanned and matters for cost only at larger volumes.
 
-## About
+## Team
 
-University project by a team of four for the course *Cloud Computing and Data Architectures* at SRH Heidelberg, 2026. My focus was the cloud platform, data processing and streaming.
+University project for the course *Cloud Computing and Data Architectures* at SRH Heidelberg, 2026, by a team of four:
 
-Dataset: [AI4I 2020 Predictive Maintenance Dataset](https://doi.org/10.24432/C5HS5C), UCI Machine Learning Repository, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+| Team member | Main responsibility |
+|---|---|
+| **Pramodkumar Shivanna** (repository owner) | Cloud platform, data processing and streaming |
+| Anuj Milind Kamble | Business analysis, automation and architecture |
+| Gourav Sathegala Somanna | Data warehouse, security and data quality |
+| Akash Mamilla | Dashboard, cost monitoring and documentation |
+
+This is a cleaned-up public version of our private course repository, so the commit history does not show who did what.
+
+## Dataset
+
+[AI4I 2020 Predictive Maintenance Dataset](https://doi.org/10.24432/C5HS5C), UCI Machine Learning Repository, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
