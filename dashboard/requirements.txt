@@ -1,0 +1,6 @@
+streamlit>=1.50
+plotly>=6.0
+pandas>=2.2
+pyarrow>=17
+google-cloud-bigquery>=3.25
+db-dtypes>=1.3

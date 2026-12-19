@@ -1,0 +1,17 @@
+# Corbel look is a light theme - force it, whatever the visitor's OS/browser setting is.
+[theme]
+base = "light"
+primaryColor = "#141414"
+backgroundColor = "#EDEDEA"
+secondaryBackgroundColor = "#FAFAF8"
+textColor = "#141414"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = false
