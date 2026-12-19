@@ -1,0 +1,5 @@
+# Run the dashboard and the integrity test locally, without Google Cloud
+-r dashboard/requirements.txt
+duckdb>=1.1
+scipy>=1.14
+tzdata
