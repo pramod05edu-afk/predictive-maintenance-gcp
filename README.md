@@ -1,5 +1,7 @@
 # Industrial Predictive Maintenance on Google Cloud
 
+[![Tests](https://github.com/pramod05edu-afk/predictive-maintenance-gcp/actions/workflows/tests.yml/badge.svg)](https://github.com/pramod05edu-afk/predictive-maintenance-gcp/actions/workflows/tests.yml)
+
 A serverless data platform that turns machine sensor data into maintenance insights. It combines a PySpark batch pipeline, an event-driven streaming pipeline, a BigQuery star schema and an interactive dashboard.
 
 **Stack:** BigQuery · Dataproc Serverless (PySpark) · Pub/Sub · Cloud Run · Cloud Scheduler · Cloud Storage · Python · SQL · Streamlit
@@ -64,10 +66,11 @@ You need Python 3.13 and Docker. No Google Cloud account is needed. Run the comm
    docker run --rm -v "${PWD}:/work" -w /work spark:3.5.3-python3 /opt/spark/bin/spark-submit src/enrich.py output/warehouse output/curated
    ```
 
-2. Install the packages and run the integrity test:
+2. Install the packages, then run the tests and the integrity test:
 
    ```bash
    pip install -r requirements-dev.txt
+   pytest
    python src/validate_synthetic.py
    ```
 
@@ -85,6 +88,17 @@ You need Python 3.13 and Docker. No Google Cloud account is needed. Run the comm
    cd dashboard && DASHBOARD_BACKEND=duckdb DATA_DIR=../output/curated python -m streamlit run app.py
    ```
 
+## Tests
+
+GitHub Actions runs these on every push and pull request:
+
+- **Business rules:** every risk limit, the failure labels, and shifts in Berlin time.
+- **Batch and streaming match:** all 10,000 rows go through the Spark job and the streaming rules, and every column must be identical.
+- **Event consumer:** invalid events are rejected, and failed inserts are retried. BigQuery is replaced by a fake, so no cloud account is needed.
+- **Data integrity:** the synthetic columns changed none of the original values.
+
+## Deploy
+
 To deploy it to Google Cloud, follow [docs/setup.md](docs/setup.md).
 
 ## Repository structure
@@ -94,6 +108,7 @@ src/         PySpark jobs (explore, transform, enrich) and the data integrity te
 streaming/   Event publisher, shared business rules, Cloud Run consumer
 sql/         Table setup, MERGE, views, business queries and checks
 dashboard/   Streamlit application
+tests/       Automated tests, run by GitHub Actions
 docs/        Setup guide, data exploration, transformations, synthetic data
 data/        Source dataset and its licence
 ```

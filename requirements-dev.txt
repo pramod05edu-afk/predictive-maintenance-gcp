@@ -1,5 +1,7 @@
-# Run the dashboard and the integrity test locally, without Google Cloud
+# Run the dashboard, the tests and the integrity test locally, without Google Cloud
 -r dashboard/requirements.txt
 duckdb>=1.1
 scipy>=1.14
 tzdata
+pytest>=8.0
+flask>=3.0

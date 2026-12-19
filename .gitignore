@@ -21,3 +21,4 @@ credentials*.json
 .claude/
 .DS_Store
 Thumbs.db
+.pytest_cache/

@@ -1,0 +1,38 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: "**/requirements*.txt"
+
+      - name: Install packages
+        run: pip install -r requirements-dev.txt
+
+      - name: Run the Spark batch jobs
+        run: |
+          spark() { docker run --rm --user root -v "$PWD:/work" -w /work spark:3.5.3-python3 /opt/spark/bin/spark-submit "$@"; }
+          spark src/transform.py data/ai4i2020.csv output/warehouse
+          spark src/enrich.py output/warehouse output/curated
+
+      - name: Unit tests and batch/streaming comparison
+        run: pytest
+
+      - name: Data integrity test
+        run: python src/validate_synthetic.py
