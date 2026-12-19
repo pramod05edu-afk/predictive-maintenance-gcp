@@ -4,6 +4,10 @@ A serverless data platform that turns machine sensor data into maintenance insig
 
 **Stack:** BigQuery · Dataproc Serverless (PySpark) · Pub/Sub · Cloud Run · Cloud Scheduler · Cloud Storage · Python · SQL · Streamlit
 
+**[Open the live dashboard](https://group9-ai4i-dashboard-980273275651.europe-west3.run.app)** (the first load can take a few seconds).
+
+> **Note:** The event simulator ran from 6 to 16 December 2026 and is now paused to avoid ongoing cloud costs, so the **Live** page and short time ranges (24 h, 7 days) show little or no data. Use **All** or **Sep–Nov** to explore the dashboard. The [screenshot below](#dashboard) shows the live feed while it was running.
+
 ![Dashboard overview](docs/images/dashboard_overview.png)
 
 ## The problem
