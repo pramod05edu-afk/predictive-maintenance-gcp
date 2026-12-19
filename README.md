@@ -117,6 +117,7 @@ University project for the course *Cloud Computing and Data Architectures* at SR
 
 This is a cleaned-up public version of our private course repository, so the commit history does not show who did what.
 
-## Dataset
+## Licence
 
-[AI4I 2020 Predictive Maintenance Dataset](https://doi.org/10.24432/C5HS5C), UCI Machine Learning Repository, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Code and documentation:** [MIT](LICENSE)
+- **Dataset** (`data/ai4i2020.csv`): [AI4I 2020 Predictive Maintenance Dataset](https://doi.org/10.24432/C5HS5C), UCI Machine Learning Repository, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
