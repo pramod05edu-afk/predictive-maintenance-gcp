@@ -30,6 +30,7 @@ jobs:
           spark() { docker run --rm --user root -v "$PWD:/work" -w /work spark:3.5.3-python3 /opt/spark/bin/spark-submit "$@"; }
           spark src/transform.py data/ai4i2020.csv output/warehouse
           spark src/enrich.py output/warehouse output/curated
+          sudo chown -R "$USER" output   # the container writes as root, later steps need write access
 
       - name: Unit tests and batch/streaming comparison
         run: pytest
