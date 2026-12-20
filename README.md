@@ -8,9 +8,15 @@ A serverless data platform that turns machine sensor data into maintenance insig
 
 **[Open the live dashboard](https://group9-ai4i-dashboard-980273275651.europe-west3.run.app)** (the first load can take a few seconds).
 
-> **Note:** The event simulator ran from 6 to 16 December 2026 and is now paused to avoid ongoing cloud costs, so the **Live** page and short time ranges (24 h, 7 days) show little or no data. Use **All** or **Sep–Nov** to explore the dashboard. The [screenshot below](#dashboard) shows the live feed while it was running.
+> **Note:** The event simulator ran from 6 to 16 December 2026, and again on 20–21 December to record the [demo video](#demo-video). It is now paused to avoid ongoing cloud costs, so the **Live** page and short time ranges (24 h, 7 days) show little or no data. Use **All** or **Sep–Nov** to explore the dashboard. The demo video and the [screenshot below](#dashboard) show the live feed while it was running.
 
 ![Dashboard overview](docs/images/dashboard_overview.png)
+
+## Demo video
+
+A two-minute tour with voice-over and subtitles: the plant overview, a self-service analysis of tool wear, the drill-down from plant to machine, and the live streaming feed.
+
+https://github.com/user-attachments/assets/65684762-ace6-4634-9a6f-50e6498db10d
 
 ## The problem
 
